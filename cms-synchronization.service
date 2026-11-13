@@ -1,0 +1,30 @@
+# Nome programma: cms-synchronization.service
+# Data creazione: 2026-11-12
+# Data ultima modifica: 2026-11-12
+# Creatore: MaxDel & AI
+# Note: Servizio di sistema indipendente dal login, eseguito come master.
+[Unit]
+Description=Sincronizzazione storico scanner verso portale
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=master
+Group=master
+WorkingDirectory=/home/master/synchronization
+ExecStart=/home/master/scan-machine/.venv/bin/python /home/master/synchronization/run_synchronization.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
